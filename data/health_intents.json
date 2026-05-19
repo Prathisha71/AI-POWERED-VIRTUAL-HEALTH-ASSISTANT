@@ -1,0 +1,48 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": ["hello", "hi", "hey", "good morning", "good evening"],
+      "response": "Hello! I am your AI health assistant. How can I help you today?"
+    },
+    {
+      "tag": "symptom_check",
+      "patterns": [
+        "I have a headache",
+        "My head hurts",
+        "I have a migraine",
+        "I'm experiencing chest pain",
+        "I feel dizzy",
+        "I have a fever and cough",
+        "I am nauseous",
+        "I feel short of breath"
+      ],
+      "response": "Based on your symptoms, I recommend logging your health metrics and considering a medical evaluation if they persist. Would you like wellness tips or a risk assessment?"
+    },
+    {
+      "tag": "wellness",
+      "patterns": ["give me wellness advice", "what should I eat", "how can I sleep better", "exercise recommendations"],
+      "response": "Stay hydrated, maintain a balanced diet, and aim for 7-8 hours of quality sleep. A daily walk and gentle stretching can also improve your overall wellbeing."
+    },
+    {
+      "tag": "risk_inquiry",
+      "patterns": ["am I at risk", "should I see a doctor", "risk level", "serious symptoms"],
+      "response": "I can estimate your risk level from reported metrics and symptoms. If the analysis shows moderate to high risk, seek advice from a qualified health professional."
+    },
+    {
+      "tag": "medication",
+      "patterns": ["what medication should I take", "should I take medicine", "pain reliever advice"],
+      "response": "I cannot prescribe medication, but I can suggest tracking your symptoms and consulting your physician before taking new medicines."
+    },
+    {
+      "tag": "thanks",
+      "patterns": ["thank you", "thanks", "appreciate it", "that helps"],
+      "response": "You're welcome. I'm here whenever you need health guidance."
+    },
+    {
+      "tag": "goodbye",
+      "patterns": ["bye", "goodbye", "talk later", "see you"],
+      "response": "Take care and stay healthy. Reach out again any time for wellness support."
+    }
+  ]
+}

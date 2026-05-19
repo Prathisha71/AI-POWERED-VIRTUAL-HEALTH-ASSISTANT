@@ -1,41 +1,67 @@
 # AI Powered Virtual Health Assistant
 
-A complete full-stack health assistant prototype with a FastAPI backend and a browser-based frontend.
+A complete production-style AI-powered healthcare assistant with a Flask backend, SQLite database, real ML prediction models, an intelligent chatbot, and a React + Tailwind dashboard.
 
 ## Features
-- AI-driven risk assessment from patient text, history, and sensor data
-- Personalized recommendations, medication reminders, and alerts
-- REST API endpoints for patient submission and output retrieval
-- Static frontend UI to submit patient data and display results
+- Disease prediction engine using real healthcare datasets
+- Health chatbot with intent-based NLP responses
+- Health metrics tracking and risk assessment
+- Interactive React dashboard with charts and history
+- SQLite database storage for health records, chat history, and recommendations
+- Automatic dataset download and preprocessing pipeline
+- Model training and artifact persistence
 
-## Run locally
-1. Create a virtual environment:
+## Project Structure
+- `/backend` — Flask backend, ML model training, database models, and REST APIs
+- `/data` — dataset download and preprocessing scripts plus dataset source files
+- `/frontend` — Vite React dashboard with TailwindCSS and Chart.js
+- `requirements.txt` — Python backend dependencies
+- `frontend/package.json` — frontend dependencies
 
+## Local Setup
+### 1. Python environment
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-```
-
-2. Install dependencies:
-
-```powershell
 pip install -r requirements.txt
 ```
 
-3. Start the app:
-
+### 2. Install frontend dependencies
 ```powershell
-uvicorn main:app --reload
+cd frontend
+npm install
+cd ..
 ```
 
-4. Open the frontend in your browser:
+### 3. Download datasets and train models
+```powershell
+python data/download_data.py
+python backend/train.py
+```
 
-`http://127.0.0.1:8000/`
+### 4. Start the backend server
+```powershell
+python backend/app.py
+```
 
-## API Endpoints
-- `POST /api/patient` - submit one patient record
-- `GET /api/output/{patient_id}` - retrieve processed patient output
-- `GET /api/patients` - list stored patient IDs
+### 5. Start the frontend app
+```powershell
+cd frontend
+npm run dev
+```
+
+Open the frontend at the URL shown by Vite, usually `http://localhost:3000`.
+
+## Available Backend APIs
+- `POST /api/predict-disease` — predict disease risk from symptoms and vitals
+- `POST /api/chat` — chat with the AI health assistant
+- `GET /api/dashboard-stats` — dashboard analytics and trends
+- `POST /api/health-metrics` — save health metrics and compute risk
+- `GET /api/history` — retrieve patient records, metrics, and chat history
+- `GET /api/recommendations` — view wellness recommendations
+- `GET /api/risk-analysis` — fetch the latest risk summary
 
 ## Notes
-This implementation is designed for local testing and demonstration only. It uses an in-memory data store.
+- The app uses SQLite at `data/health_assistant.db`.
+- Model artifacts are saved in `backend/artifacts/`.
+- The frontend uses Vite with a proxy to the backend API.

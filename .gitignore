@@ -108,6 +108,15 @@ ENV/
 # IDE/editor
 .vscode/
 .idea/
+
+# Python artifacts
+*.pyc
+__pycache__/
+backend/artifacts/
+
+# Frontend artifacts
+frontend/node_modules/
+frontend/dist/
 #uv.lock
 
 # poetry
